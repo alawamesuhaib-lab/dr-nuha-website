@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Dr. Nuha Idris Elkadiki | Clinical & Academic Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --midnight: #0a192f;
+            --gold: #c5a059;
+            --gold-hover: #e2c08d;
+            --pearl: #f8fafc;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --shadow-lux: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        * { box-sizing: border-box; transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        body { margin: 0; font-family: 'Inter', 'Amiri', sans-serif; background: var(--pearl); color: var(--text-dark); overflow-x: hidden; }
+
+        /* Navigation & Language Switcher */
+        nav {
+            background: rgba(10, 25, 47, 0.95);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .lang-btn-group { display: flex; gap: 10px; }
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 6px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .lang-btn:hover, .lang-btn.active { background: var(--gold); color: var(--midnight); }
+
+        /* Premium Header */
+        header {
+            background: linear-gradient(rgba(10, 25, 47, 0.8), rgba(10, 25, 47, 0.8)), 
+                        url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .profile-frame {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin-bottom: 20px;
+        }
+        .profile-img {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            border: 4px solid var(--gold);
+            object-fit: cover;
+            z-index: 2;
+            position: relative;
+        }
+        .profile-frame::after {
+            content: '';
+            position: absolute; top: -10px; left: -10px; right: -10px; bottom: -10px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.2); opacity: 0; } }
+
+        /* Layout Grid */
+        .main-content { max-width: 1200px; margin: -80px auto 60px; padding: 0 20px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 40px; }
+
+        .glass-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow-lux);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* High Quality Clinical View */
+        .case-title { font-family: 'Playfair Display', serif; color: var(--midnight); border-bottom: 2px solid var(--gold); display: inline-block; margin-bottom: 25px; }
+        
+        .img-container {
+            background: #000;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        .img-container img { width: 100%; border-radius: 10px; display: block; filter: brightness(1.1) contrast(1.1); }
+        .img-badge { position: absolute; top: 30px; left: 30px; background: var(--gold); color: white; padding: 5px 15px; border-radius: 50px; font-size: 0.7rem; letter-spacing: 1px; }
+
+        /* HQ Buttons */
+        .hq-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 30px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .btn-navy { background: var(--midnight); color: var(--gold); border: 1px solid var(--gold); }
+        .btn-gold { background: var(--gold); color: var(--midnight); }
+        .hq-btn:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); filter: brightness(1.1); }
+
+        .social-bar { display: flex; justify-content: center; gap: 20px; margin-top: 30px; }
+        .social-item { width: 50px; height: 50px; border-radius: 12px; background: var(--pearl); display: flex; align-items: center; justify-content: center; color: var(--midnight); border: 1px solid #eee; font-size: 1.3rem; }
+        .social-item:hover { background: var(--midnight); color: var(--gold); border-color: var(--midnight); }
+
+        /* RTL/LTR Support */
+        [dir="ltr"] .tech-list { border-left: 4px solid var(--gold); padding-left: 20px; border-right: none; text-align: left; }
+        [dir="rtl"] .tech-list { border-right: 4px solid var(--gold); padding-right: 20px; border-left: none; text-align: right; }
+        
+        .hidden { display: none; }
+
+        @media (max-width: 900px) { .main-content { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body dir="rtl">
+
+    <nav>
+        <div style="color: var(--gold); font-weight: bold; letter-spacing: 2px;">DR. NUHA</div>
+        <div class="lang-btn-group">
+            <button class="lang-btn active" onclick="updateLang('ar')">AR</button>
+            <button class="lang-btn" onclick="updateLang('en')">EN</button>
+            <button class="lang-btn" onclick="updateLang('fr')">FR</button>
+        </div>
+    </nav>
+
+    <header>
+        <div class="profile-frame">
+            <img src="https://share.google/UDVD0etTfukqGxgmr" alt="Dr. Nuha" class="profile-img">
+        </div>
+        <h1 class="ar" style="font-family: 'Amiri', serif; font-size: 3rem; margin: 0;">د. نهى إدريس الكاديكي</h1>
+        <h1 class="en fr hidden" style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin: 0;">Dr. Nuha Idris Elkadiki</h1>
+        
+        <p class="ar" style="color: var(--gold); font-size: 1.4rem;">أستاذ مساعد في طب الأسنان التحفظي</p>
+        <p class="en hidden" style="color: var(--gold); font-size: 1.2rem;">Assistant Professor of Operative Dentistry</p>
+        <p class="fr hidden" style="color: var(--gold); font-size: 1.2rem;">Professeur Adjoint de Dentisterie Opératoire</p>
+    </header>
+
+    <div class="main-content">
+        
+        <div class="glass-card">
+            <h2 class="case-title ar">التميز السريري</h2>
+            <h2 class="case-title en hidden">Clinical Excellence</h2>
+            <h2 class="case-title fr hidden">Excellence Clinique</h2>
+
+            <div class="img-container">
+                <span class="img-badge">CASE STUDY 01</span>
+                <img src="clinical_case_impression.jpg" alt="Final Impression Showcase">
+            </div>
+
+            <div class="tech-list">
+                <div class="ar">
+                    <h3 style="color: var(--midnight);">تقنية تشكيل الحواف</h3>
+                    <p>استخدام قوام المعجون (Putty consistency) لتشكيل حواف طوابع الفك العلوي للأقواس عديمة الأسنان الكاملة والجزئية.</p>
+                </div>
+                <div class="en hidden">
+                    <h3 style="color: var(--midnight);">Border Molding Technique</h3>
+                    <p>Utilization of putty consistency for border molding of maxillary stock trays for complete and partial edentulous arches.</p>
+                </div>
+                <div class="fr hidden">
+                    <h3 style="color: var(--midnight);">Technique de Moulage</h3>
+                    <p>Utilisation de la consistance mastic pour le moulage des bords des porte-empreintes maxillaires.</p>
+                </div>
+            </div>
+        </div>
+
+        <aside>
+            <div class="glass-card" style="padding: 30px;">
+                <h3 class="ar" style="color: var(--midnight);">الملف الشخصي</h3>
+                <h3 class="en hidden" style="color: var(--midnight);">Profile Summary</h3>
+                <h3 class="fr hidden" style="color: var(--midnight);">Résumé du Profil</h3>
+                
+                <p class="ar" style="font-size: 0.9rem; line-height: 2;">خبيرة في تقنيات الطبعات السنية والمواد المرممة الحديثة، مع التركيز على التعليم الأكاديمي والبحث العلمي المتقدم.</p>
+                <p class="en hidden" style="font-size: 0.9rem;">Expert in impression techniques and restorative materials, focusing on academic education and advanced research.</p>
+                <p class="fr hidden" style="font-size: 0.9rem;">Experte en techniques d'empreinte et matériaux de restauration, axée sur la formation académique.</p>
+
+                <div style="margin-top: 40px;">
+                    <a href="https://www.linkedin.com/in/nuha-elkadiki" target="_blank" class="hq-btn btn-navy">
+                        LinkedIn <i class="fab fa-linkedin"></i>
+                    </a>
+                    
+                    <a href="Dr_Nuha_CV.pdf" download class="hq-btn btn-gold">
+                        <span class="ar">تحميل السيرة الذاتية</span>
+                        <span class="en hidden">Download CV</span>
+                        <span class="fr hidden">Télécharger le CV</span>
+                        <i class="fas fa-file-pdf"></i>
+                    </a>
+                </div>
+
+                <div class="social-bar">
+                    <a href="https://facebook.com/..." class="social-item"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com/..." class="social-item"><i class="fab fa-instagram"></i></a>
+                    <a href="mailto:idris_nuha@yahoo.com" class="social-item"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <footer style="background: var(--midnight); color: var(--gold); padding: 60px 20px; text-align: center;">
+        <p style="opacity: 0.8;">© 2026 Dr. Nuha Idris Elkadiki | Academic Portfolio</p>
+    </footer>
+
+    <script>
+        function updateLang(lang) {
+            // Set direction
+            document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+            
+            // Hide all languages
+            document.querySelectorAll('.ar, .en, .fr').forEach(el => el.classList.add('hidden'));
+            
+            // Show selected language
+            document.querySelectorAll('.' + lang).forEach(el => el.classList.remove('hidden'));
+            
+            // Update buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
